@@ -1,0 +1,8 @@
+.git
+.idea
+.env
+.env.*
+.mvn/settings.local.xml
+settings.xml
+target
+*.log
