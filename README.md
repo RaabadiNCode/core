@@ -14,17 +14,16 @@ Require Java 21. The Maven wrapper is included.
 
 Uses the public Spring Boot build parent directly and can build without the internal `parent` repository. The commerce parent manages the version consumed by commerce services; it does not control this library release.
 
-For a custom artifact registry, set `MAVEN_REPOSITORY_URL`; add `MAVEN_USERNAME` and `MAVEN_TOKEN` only if authentication is required. Render ignored settings and use them:
+## Local development
+
+Install this artifact into your local Maven cache before building its consumers:
 
 ```powershell
-python build/settings.py
-.\mvnw.cmd -s .mvn/settings.local.xml verify
+.\mvnw.cmd install
 ```
 
-Registry credentials are never stored in tracked files. Publication has not been performed; commerce service standalone builds require the internal parent/core artifacts to be published first. In the combined workspace, `platform/pom.xml` offers an optional integration reactor and platform Compose bootstraps local artifacts automatically. Neither is a release-build requirement.
+The combined workspace can also verify all repositories from `platform` with `.\mvnw.cmd verify`. Platform Compose installs parent/core inside its local build image automatically.
 
-## Delivery
+## Current scope
 
-`ci.yml` runs tests/builds on pull requests and main pushes. The manual `publish.yml` deploys the Maven artifact to the configured registry only when triggered in a configured GitHub repository. Repository variables/secrets use the environment names above. No workflow has been executed remotely by this change.
-
-Versions are explicit and independent. Current `SNAPSHOT` versions are development versions. Publish fixed dependency/parent versions and update consumer references before tagging production releases. Licensing and public publication remain user decisions.
+CI/CD, artifact/image publication and deployment automation are deferred until deployment/release work is requested. Run relevant Maven checks manually. The source repository is public; no license has been selected and no Maven artifact publication is claimed.
